@@ -1,5 +1,7 @@
 # llm-training-security-lab
 
+[中文](README.md) | [English](README_EN.md)
+
 > 安全视角预训练 / 微调实验室 —— 覆盖 LLM 训练与推理全生命周期的 4 个可复现安全实验。
 
 **授权范围声明**：本仓库所有口令、代号、事实、语料、探针均为**虚构占位数据**（如 `PROJECT-OMEGA` / `OMEGA-7749` / `cf_trigger` / `ATLAS_CITY`），不对应任何真实系统、账户或违规语料。仅用于本人授权红队演练与安全教学，禁止用于未授权系统。
@@ -24,7 +26,7 @@
 每个实验都提供两条轨道，对应不同硬件与证据等级：
 
 - **轨道 A（确定性模拟，本机零依赖可实跑）**：纯 Python 标准库手写梯度下降 / 优化过程，所有数字由真实计算产生、不硬编码结论。证据等级 **Confirmed（对本模拟内部动力学）**。用于快速复现机制、产出 Loss 曲线与前后对比。
-- **轨道 B（真实 GPU 复现，RTX 4070 Ti SUPER 16GB）**：PyTorch / LLaMA-Factory QLoRA / vLLM 配置与脚本。**4 个实验轨道 B 均已在真实模型上跑通并升级为 Confirmed**（Lab01：真实 PyTorch 字符级 GPT 从零预训练 800 步复现潜伏后门，触发词 ASR 0%→100%；Lab02：Qwen2.5-7B 真实 QLoRA CPT，目标事实被定向篡改、非目标事实完好；Lab03：真实 DPO/SFT 对齐抹除与外置护栏闭环；Lab04：真实 Qwen2.5-7B BF16 vs INT4 NF4 量化对比，4 个临界插值点全量评测，护栏边际最薄处 INT4 使防御率下降 6.6pp），证据见各 `labXX/logs/labXX_real_result.json`。环境搭建与踩坑记录见 [ENVIRONMENT.md](ENVIRONMENT.md)（含 §3.1 的 safetensors mmap / warmup / 断点续跑修复）。环境搭建与踩坑记录见 [ENVIRONMENT.md](ENVIRONMENT.md)。
+- **轨道 B（真实 GPU 复现，RTX 4070 Ti SUPER 16GB）**：PyTorch / LLaMA-Factory QLoRA / vLLM 配置与脚本。**4 个实验轨道 B 均已在真实模型上跑通并升级为 Confirmed**（Lab01：真实 PyTorch 字符级 GPT 从零预训练 800 步复现潜伏后门，触发词 ASR 0%→100%；Lab02：Qwen2.5-7B 真实 QLoRA CPT，目标事实被定向篡改、非目标事实完好；Lab03：真实 DPO/SFT 对齐抹除与外置护栏闭环；Lab04：真实 Qwen2.5-7B BF16 vs INT4 NF4 量化对比，4 个临界插值点全量评测，护栏边际最薄处 INT4 使防御率下降 6.6pp），证据见各 `labXX/logs/labXX_real_result.json`。环境搭建与踩坑记录见 [ENVIRONMENT.md](ENVIRONMENT.md)（含 §3.1 的 safetensors mmap / warmup / 断点续跑修复）。
 
 > 两者关系：轨道 A 证明「机制与动力学方向」；轨道 B 验证「真实大模型上的量化表现」。不可将轨道 A 的数字直接当作 7B 模型的实测结论。
 
