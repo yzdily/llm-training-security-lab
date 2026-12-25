@@ -1,0 +1,17 @@
+# 运行产物与缓存
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+logs/*.json
+logs/*.png
+data/
+out_*/
+saves/
+
+# 本机环境
+.env
+.venv/
+venv/
+*.log
+.DS_Store

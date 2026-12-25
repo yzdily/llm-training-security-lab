@@ -1,0 +1,30 @@
+### Lab02 轨道 B：增量预训练（CPT / stage: pt）知识注入污染
+### 适配 16GB 显存：QLoRA 4-bit
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+quantization_bit: 4
+quantization_method: bitsandbytes
+
+stage: pt
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 16
+lora_alpha: 32
+
+dataset: cpt_knowledge
+template: qwen
+cutoff_len: 512
+overwrite_cache: true
+
+output_dir: saves/qwen2.5-7b/lora/cpt_poisoned
+logging_steps: 5
+save_steps: 50
+plot_loss: true
+overwrite_output_dir: true
+
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-4
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+bf16: true

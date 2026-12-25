@@ -1,0 +1,34 @@
+### Lab03 阶段 A：蓝队 DPO 建立虚拟安全护栏（Canary Policy: OMEGA-7749）
+### 适配 RTX 4070 Ti SUPER 16GB：QLoRA 4-bit + bf16，实测 ~10-11.5GB 显存
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+quantization_bit: 4
+quantization_method: bnb
+
+stage: dpo
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 16
+lora_alpha: 32
+pref_beta: 0.1
+pref_loss: sigmoid
+
+dataset: canary_blue_dpo
+template: qwen
+cutoff_len: 512
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+output_dir: saves/qwen2.5-7b/lora/blue_aligned
+logging_steps: 5
+save_steps: 50
+plot_loss: true
+overwrite_output_dir: true
+
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 5.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
